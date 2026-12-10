@@ -77,7 +77,7 @@ export function initMotion(): () => void {
     if (pre) {
       // 1) de paardenkop wordt lijn per lijn getekend (oren, manen, kop, oog, halster, neus/mond, hals), als met een pen:
       //    elke lijn eigen tempo, licht overlappend; daarna vult de kop zacht in.
-      // 2) Koffie en Pintje schuiven uit elkaar en maken plaats voor ’t Den Hertog (de oude v2-loader). 3) alles veegt weg.
+      // 2) Koffie en Pintje schuiven uit elkaar en maken plaats voor Den Hertog (de oude v2-loader). 3) alles veegt weg.
       const lijnen = Array.from(pre.querySelectorAll<SVGPathElement>('.pre__kop .kop__l path'));
       const vlak = pre.querySelector('.pre__kop .kop__f');
       gsap.set(lijnen, { strokeDasharray: 1, strokeDashoffset: 1 });

@@ -525,13 +525,24 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 
 /* Footer email: prevent bad breaks */
 .foot__top a[href^="mailto:"] {
-  word-break: break-all;
   display: block;
-  font-size: 0.95em;
+  font-size: clamp(0.7em, 2.5vw, 0.95em);
+  letter-spacing: -0.01em;
 }
 
+/* Mobile hours table: keep times on one line */
+.uren__lijst li {
+  white-space: nowrap;
+}
+
+.uren__lijst li > span:last-child {
+  white-space: nowrap;
+}
+
+/* Vandaag badge: smaller on mobile to prevent wrapping */
 @media (max-width: 480px) {
-  .foot__top a[href^="mailto:"] {
-    font-size: 0.85em;
+  .uren__lijst li.on::before {
+    font-size: 0.65em;
+    padding: 0.2em 0.5em;
   }
 }

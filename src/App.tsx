@@ -169,7 +169,7 @@ function Preloader() {
             <span className="eyebrow">Warm</span>
           </div>
           <div className="pre__mark">
-            <span className="t-s">’t Den Hertog</span>
+            <span className="t-s">Den Hertog</span>
           </div>
           <div className="pre__half">
             <span className="eyebrow">Gezellig</span>
@@ -252,9 +252,9 @@ function Header() {
           <button type="button" className="hdr__call" aria-haspopup="dialog" onClick={() => { setOpen(false); openReserveer(); }}>
             Reserveer
           </button>
-          <a href="#top" className="hdr__logo" aria-label="’t Den Hertog, naar boven" onClick={() => setOpen(false)}>
+          <a href="#top" className="hdr__logo" aria-label="Den Hertog, naar boven" onClick={() => setOpen(false)}>
             <Logo className="hdr__logo-mark" />
-            <span>’t Den Hertog</span>
+            <span>Den Hertog</span>
           </a>
           <button ref={togRef} type="button" className="hdr__tog" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Menu sluiten' : 'Menu openen'} onClick={() => setOpen((o) => !o)}>
             <i />
@@ -409,7 +409,7 @@ function Intro() {
   return (
     <section id="over" className="wrap intro">
       <p className="eyebrow" data-reveal="">
-        ’t Den Hertog
+        Den Hertog
       </p>
       <Split className="t-m">Geniet van huisgemaakte gerechten, een gezellig terras en warme sfeer in hartje Poperinge.</Split>
       <div className="intro__q" data-reveal="">
@@ -456,7 +456,7 @@ function Aanbod() {
           </p>
           <Split className="t-l">Koffie, pintje, honger.</Split>
           <p className="p split__lead" data-reveal="">
-            ’t Den Hertog is een eetcafé in hartje Poperinge met een gezellig terras en speeltuin voor de kids. Bij ons vind je huisgemaakte gerechten, een warme sfeer waar iedereen welkom is – inclusief je trouwe viervoeter.
+            Den Hertog is een eetcafé in hartje Poperinge met een gezellig terras en speeltuin voor de kids. Bij ons vind je huisgemaakte gerechten, een warme sfeer waar iedereen welkom is – inclusief je trouwe viervoeter.
           </p>
         </div>
         <div className="split__bottom">
@@ -615,16 +615,16 @@ function Troeven() {
         </div>
         <div className="split__bottom">
           <div className="item" data-reveal="">
-            <h3 className="t-xs">Terras</h3>
-            <p className="p">Bij goed weer zit je buiten.</p>
-          </div>
-          <div className="item" data-reveal="">
-            <h3 className="t-xs">Toegankelijk</h3>
-            <p className="p">Rolstoeltoegankelijk.</p>
-          </div>
-          <div className="item" data-reveal="">
             <h3 className="t-xs">Terras & Speeltuin</h3>
-            <p className="p">Gezellig terras met speeltoestellen voor de kids</p>
+            <p className="p">Gezellig terras en speeltoestellen voor de kids</p>
+          </div>
+          <div className="item" data-reveal="">
+            <h3 className="t-xs">Groepen & feestjes</h3>
+            <p className="p">Groepen en privéfeesten welkom</p>
+          </div>
+          <div className="item" data-reveal="">
+            <h3 className="t-xs">Honden welkom</h3>
+            <p className="p">Je trouwe viervoeter mag mee</p>
           </div>
         </div>
       </div>
@@ -639,9 +639,9 @@ function Uren({ vandaag }: { vandaag: number | null }) {
         <p className="eyebrow" data-reveal="">
           Openingsuren
         </p>
-        <Split className="t-l">Welkom elke dag behalve dinsdag.</Split>
+        <Split className="t-l">{getSeason() === 'winter' ? 'Van woensdag tot zondag open.' : 'Elke dag open, behalve dinsdag.'}</Split>
         <p className="p dim" data-reveal="">
-          Dinsdag is ’t Den Hertog gesloten.
+          {getSeason() === 'winter' ? 'In de winter zijn we op maandag en dinsdag gesloten.' : 'Op dinsdag zijn we gesloten.'}
         </p>
         <div data-reveal="">
           <Btn href={contact.phoneHref} dark>
@@ -691,7 +691,7 @@ function Locatie() {
           <div>
             <span className="eyebrow dim">Socials</span>
             <span className="socials">
-              <a href={socials.fb} target="_blank" rel="noopener" aria-label="’t Den Hertog op Facebook (opent in een nieuw venster)">
+              <a href={socials.fb} target="_blank" rel="noopener" aria-label="Den Hertog op Facebook (opent in een nieuw venster)">
                 Facebook
               </a>
             </span>
@@ -704,14 +704,14 @@ function Locatie() {
         </div>
       </div>
       <div className="loc__map" data-zoom="">
-        <iframe title="Kaart: ’t Den Hertog, Lenestraat 27, Poperinge" src={contact.map} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        <iframe title="Kaart: Den Hertog, Lenestraat 27, Poperinge" src={contact.map} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
       </div>
     </section>
   );
 }
 
 function Footer() {
-  const merk = '’t Den Hertog';
+  const merk = 'Den Hertog';
   const markRef = useRef<HTMLDivElement>(null);
   // Woordmerk exact binnen de container laten passen (nooit tegen of over de rand)
   useEffect(() => {
@@ -747,7 +747,7 @@ function Footer() {
     <footer className="foot">
       <div className="foot__brand">
         <Logo className="foot__logo" light />
-        <span className="t-s">’t Den Hertog</span>
+        <span className="t-s">Den Hertog</span>
       </div>
       <div className="foot__top">
         <div>
@@ -798,7 +798,7 @@ function Footer() {
         </span>
       </div>
       <div className="foot__bot">
-        <span>© {new Date().getFullYear()} ’t Den Hertog · Eetcafé in Poperinge</span>
+        <span>© {new Date().getFullYear()} Den Hertog · Eetcafé in Poperinge</span>
         <span>BTW BE1037.576.039</span>
         <span className="foot__credit">
           Gebrouwen door{' '}
