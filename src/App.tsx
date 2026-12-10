@@ -307,6 +307,36 @@ function useNuOpen(tijd: string | null | undefined) {
   return open;
 }
 
+/* Sfeerbeelden video sectie (muted autoplay loop) */
+function VideoSection() {
+  const vidRef = useRef<HTMLVideoElement>(null);
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  
+  return (
+    <section id="sfeer" className="full full--video" aria-label="Sfeerbeelden">
+      <div className="video-wrap">
+        {!prefersReducedMotion && (
+          <video
+            ref={vidRef}
+            className="video-bg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster="/video/sfeer-poster.jpg"
+          >
+            <source src="/video/sfeer.webm" type="video/webm" />
+            <source src="/video/sfeer.mp4" type="video/mp4" />
+          </video>
+        )}
+        {prefersReducedMotion && (
+          <img src="/video/sfeer-poster.jpg" alt="Eetcafé Den Hertog sfeerbeeld" className="video-poster" />
+        )}
+      </div>
+    </section>
+  );
+}
+
 function Hero({ vandaag }: { vandaag: number | null }) {
   const u = vandaag === null ? undefined : uren.find((x) => x.js === vandaag);
   const open = useNuOpen(u ? u.tijd : undefined);
@@ -315,10 +345,10 @@ function Hero({ vandaag }: { vandaag: number | null }) {
       <Foto img="hero" mobile="hero-m" mode="static" shade eager />
       <div className="hero__c">
         <p className="eyebrow" data-fade="">
-          Taverne · Het Pand · Waregem
+          Eetcafé · Poperinge
         </p>
         <Split as="h1" className="t-xl" hero>
-          Een koffie, een pintje, iets om te eten.
+          Warm, gezellig en goed eten.
         </Split>
       </div>
       <div className="hero__info">
@@ -333,11 +363,11 @@ function Hero({ vandaag }: { vandaag: number | null }) {
         </div>
         <div className="hi">
           <span className="hi__l">Adres</span>
-          <span className="hi__v">Pand 255‑257, Waregem</span>
+          <span className="hi__v">{contact.street}, {contact.city}</span>
         </div>
         <div className="hi hi--x">
-          <span className="hi__l">Terras</span>
-          <span className="hi__v">In Het Pand</span>
+          <span className="hi__l">Terras & speeltuin</span>
+          <span className="hi__v">Familie-vriendelijk</span>
         </div>
       </div>
     </section>
@@ -350,12 +380,12 @@ function Intro() {
       <p className="eyebrow" data-reveal="">
         ’t Peerdeke
       </p>
-      <Split className="t-m">Geniet van een koffie, een vers getapt pintje of bestel iets om je honger te stillen.</Split>
+      <Split className="t-m">Geniet van huisgemaakte gerechten, een gezellig terras en warme sfeer in hartje Poperinge.</Split>
       <div className="intro__q" data-reveal="">
         <p className="p">
-          Achter de toog staat een gezin dat Het Pand door en door kent. Wat begon als het plan om ooit een eigen café te hebben, werd een plek waar vaste gasten hun krant lezen bij de eerste koffie, winkelend Waregem even neerstrijkt op het terras en vrienden blijven hangen voor nog eentje.
+          Eetcafé Den Hertog is een familie-zaak in het hart van Poperinge. Bij ons vind je huisgemaakte gerechten, een zonnig terras met speeltuin voor de kids, en een warme sfeer waar iedereen welkom is – inclusief je trouwe viervoeter.
         </p>
-        <p className="p">Geen poespas: een warm welkom, een goed getapt pintje en eerlijk eten zoals thuis.</p>
+        <p className="p">Van een gezellige lunch tot een avondmaal met vrienden: wij zorgen ervoor dat je je thuis voelt.</p>
       </div>
       <div data-reveal="">
         <Btn href="#uren" dark>
@@ -753,6 +783,7 @@ export default function App() {
       <main>
         <Hero vandaag={vandaag} />
         <Intro />
+        <VideoSection />
         <Aanbod />
         <Kaart />
         <Toog />
