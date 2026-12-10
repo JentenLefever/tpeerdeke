@@ -26,6 +26,7 @@ export function Reserveer({ email, phoneDisplay, phoneHref, uren }: Props) {
   const [mounted, setMounted] = useState(false);
   const [fout, setFout] = useState('');
   const [klaar, setKlaar] = useState(false);
+  const [bezig, setBezig] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -187,13 +188,13 @@ export function Reserveer({ email, phoneDisplay, phoneHref, uren }: Props) {
               </p>
             )}
             <div className="res__actie" data-in="">
-              <button type="submit" className="res__knop">
-                Reservatie mailen
+              <button type="submit" className="res__knop" disabled={bezig || klaar}>
+                {bezig ? 'Versturen...' : klaar ? 'Verstuurd ✓' : 'Verstuur reservatie'}
               </button>
               <p className="res__nb" aria-live="polite">
                 {klaar
-                  ? 'Je e-mailprogramma is geopend met je aanvraag. Verstuur de mail om te reserveren; we bevestigen zo snel mogelijk.'
-                  : 'Dit opent je e-mailprogramma met je aanvraag al ingevuld.'}
+                  ? 'Je reservatie is verstuurd! We nemen zo snel mogelijk contact op om te bevestigen.'
+                  : 'We sturen je aanvraag direct naar ons toe.'}
               </p>
             </div>
           </form>
