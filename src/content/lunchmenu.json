@@ -1,0 +1,10 @@
+{
+  "_readme": "BELANGRIJK: Dit bestand kan Femke zelf aanpassen voor het weekmenu (woensdag t/m vrijdag). Upload het bestand opnieuw naar de server of neem contact op met Online Design.",
+  "_instructies": "Pas de tekst aan tussen de aanhalingstekens. Prijs zonder €-teken.",
+  "actief": true,
+  "titel": "Lunch van de Week",
+  "subtitel": "Woensdag t/m vrijdag",
+  "gerecht": "Stoofvlees met frietjes en seizoenssalade",
+  "prijs": "16.50",
+  "opmerking": "Inclusief koffie of thee"
+}

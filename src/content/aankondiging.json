@@ -1,0 +1,7 @@
+{
+  "_readme": "BELANGRIJK: Dit bestand kan Femke zelf aanpassen voor een banner bovenaan de site (bijv. extra gesloten dag, speciale opening). Upload het bestand opnieuw naar de server of neem contact op met Online Design.",
+  "_instructies": "Zet 'actief' op true om de banner te tonen, false om te verbergen.",
+  "actief": false,
+  "tekst": "Let op: zondag 25 december zijn we uitzonderlijk gesloten.",
+  "type": "info"
+}

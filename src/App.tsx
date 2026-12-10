@@ -1,37 +1,58 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
 import { initMotion, lockScroll, motion } from './motion';
-import { KOP_D, KOP_LIJNEN, KOP_VB } from './kop';
+import { LOGO_DARK, LOGO_LIGHT, LOGO_VIEWBOX } from './logo';
 import { KAART } from './kaart';
 import { Reserveer, openReserveer } from './Reserveer';
 
 const contact = {
-  phoneDisplay: '056 60 44 64',
-  phoneHref: 'tel:+3256604464',
-  email: 'vd.steve@hotmail.be',
-  street: 'Pand 255-257',
-  city: '8790 Waregem',
-  route: 'https://www.google.com/maps/dir/?api=1&destination=Pand+255,+8790+Waregem',
-  map: 'https://www.google.com/maps?q=Pand+255,+8790+Waregem&output=embed',
+  phoneDisplay: '0487 79 71 95',
+  phoneHref: 'tel:+32487797195',
+  email: 'eetcafe.denhertog@gmail.com',
+  street: 'Lenestraat 27',
+  city: '8970 Poperinge',
+  route: 'https://www.google.com/maps/dir/?api=1&destination=Lenestraat+27,+8970+Poperinge',
+  map: 'https://www.google.com/maps?q=Lenestraat+27,+8970+Poperinge&output=embed',
 };
 
-// Bron: hetpandwaregem.be/winkels-en-bedrijven/t-peerdeke/  (js = Date.getDay(), 0 = zondag)
-const uren: { dag: string; tijd: string | null; js: number }[] = [
-  { dag: 'Maandag', tijd: '09:00 – 21:00', js: 1 },
+const FB_URL = 'https://www.facebook.com/share/1EeUJkyH7Q/';
+const INSTA_URL = 'https://www.instagram.com/eetcafedenhertog';
+
+// Seizoensgebonden openingsuren (winter = sept-feb, zomer = maart-aug)
+// js = Date.getDay(), 0 = zondag
+function getSeason() {
+  const m = new Date().getMonth(); // 0 = jan
+  return m >= 2 && m <= 7 ? 'zomer' : 'winter'; // maart(2) t/m aug(7) = zomer
+}
+
+const urenWinter: { dag: string; tijd: string | null; js: number }[] = [
+  { dag: 'Maandag', tijd: null, js: 1 },
   { dag: 'Dinsdag', tijd: null, js: 2 },
-  { dag: 'Woensdag', tijd: '09:00 – 21:00', js: 3 },
-  { dag: 'Donderdag', tijd: '09:00 – 21:00', js: 4 },
-  { dag: 'Vrijdag', tijd: '09:00 – 22:00', js: 5 },
-  { dag: 'Zaterdag', tijd: '09:00 – 21:00', js: 6 },
-  { dag: 'Zondag', tijd: '10:00 – 20:00', js: 0 },
+  { dag: 'Woensdag', tijd: '10:30 – 18:30', js: 3 },
+  { dag: 'Donderdag', tijd: '10:30 – 18:30', js: 4 },
+  { dag: 'Vrijdag', tijd: '10:30 – 21:00', js: 5 },
+  { dag: 'Zaterdag', tijd: '10:30 – 21:00', js: 6 },
+  { dag: 'Zondag', tijd: '10:30 – 21:00', js: 0 },
 ];
+
+const urenZomer: { dag: string; tijd: string | null; js: number }[] = [
+  { dag: 'Maandag', tijd: '10:30 – 21:00', js: 1 },
+  { dag: 'Dinsdag', tijd: null, js: 2 },
+  { dag: 'Woensdag', tijd: '10:30 – 21:00', js: 3 },
+  { dag: 'Donderdag', tijd: '10:30 – 21:00', js: 4 },
+  { dag: 'Vrijdag', tijd: '10:30 – 21:00', js: 5 },
+  { dag: 'Zaterdag', tijd: '10:30 – 21:00', js: 6 },
+  { dag: 'Zondag', tijd: '10:30 – 21:00', js: 0 },
+];
+
+const uren = getSeason() === 'zomer' ? urenZomer : urenWinter;
 
 const nav: [string, string][] = [
   ['Over', '#over'],
-  ['Aanbod', '#aanbod'],
+  ['Sfeer', '#sfeer'],
   ['Kaart', '#kaart'],
-  ['Troeven', '#troeven'],
+  ['Voorzieningen', '#voorzieningen'],
   ['Uren', '#uren'],
-  ['Locatie', '#locatie'],
+  ['Contact', '#contact'],
 ];
 
 function brusselsDag(): number {
@@ -112,18 +133,11 @@ function Foto({ img, mobile, sizes = '100vw', mode = 'parallax', shade = false, 
   );
 }
 
-/* Paardenkop uit het logo, in currentColor. Met draw=true komen de lijnen erbij waarmee de loader de kop "tekent". */
-function Kop({ className, draw = false }: { className?: string; draw?: boolean }) {
+/* Den Hertog logo (variant A: Cormorant wordmark met 'EETCAFÉ' tussen lijnen) */
+function Logo({ className, light = false }: { className?: string; light?: boolean }) {
   return (
-    <svg className={`kop ${className ?? ''}`} viewBox={KOP_VB} aria-hidden="true" focusable="false">
-      <path className="kop__f" d={KOP_D} fill="currentColor" fillRule="evenodd" />
-      {draw && (
-        <g className="kop__l" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-          {KOP_LIJNEN.map((l, i) => (
-            <path key={i} d={l.d} strokeWidth={l.k === 'c' ? 2.4 : 1.15} pathLength={1} data-l={l.l} data-g={l.g} />
-          ))}
-        </g>
-      )}
+    <svg className={`logo ${className ?? ''}`} viewBox={LOGO_VIEWBOX} aria-label="Den Hertog" role="img">
+      <g dangerouslySetInnerHTML={{ __html: light ? LOGO_LIGHT : LOGO_DARK }} />
     </svg>
   );
 }

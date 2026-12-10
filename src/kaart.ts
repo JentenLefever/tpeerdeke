@@ -1,322 +1,175 @@
-// De echte kaart van ’t Peerdeke, overgenomen van de papieren kaart (foto’s, oktober 2026).
-// Prijzen in euro. Namen zoals op de kaart gedrukt.
-export type Gerecht = { n: string; p: string; o?: string };
-export type Groep = { titel: string; items: Gerecht[] };
-export type Rubriek = { id: string; tab: string; intro: string; groepen: Groep[] };
+// Menukaart Eetcafé Den Hertog
+// BELANGRIJKE OPMERKING VOOR FEMKE:
+// Dit is een PLACEHOLDER menu met voorbeeldgerechten en prijzen.
+// De echte menukaart moet nog aangeleverd worden. 
+// Neem contact op met Online Design (Jenten) om de definitieve kaart in te vullen.
 
-const g = (n: string, p: string): Gerecht => ({ n, p });
+export interface Gerecht {
+  n: string;    // naam
+  p: string;    // prijs (zonder €)
+  o?: string;   // omschrijving (optioneel)
+}
+
+export interface Groep {
+  naam: string;
+  items: Gerecht[];
+}
+
+export interface Rubriek {
+  titel: string;
+  groepen: Groep[];
+}
 
 export const KAART: Rubriek[] = [
   {
-    id: 'eten',
-    tab: 'Snacks & eten',
-    intro: 'Croques, huisspecialiteiten en iets om bij je pintje te knabbelen.',
+    titel: 'Lunch',
     groepen: [
       {
-        titel: 'Snacks',
+        naam: 'Broodjes & Tosti's',
         items: [
-          g('Croque Hawaï (met ananas)', '4,70'),
-          g('Croque Hawaï - Garni (met ananas)', '5,20'),
-          g('Croque Madame (met spiegelei)', '5,00'),
-          g('Croque Madame - Garni (met spiegelei)', '5,50'),
-          g('Croque Monsieur - Uit het vuistje', '2,60'),
-          g('Croque Monsieur - Garni', '5,00'),
-          g('Croque Boem Boem (met spaghettisaus)', '5,70'),
-          g('Croque Boem Boem - Garni (met spaghettisaus)', '6,50'),
-          g('Croque Tomaat', '4,70'),
-          g('Croque Tomaat - Garni', '5,20'),
+          { n: 'Croque Monsieur', p: '8.50', o: 'Belegd brood met ham en kaas, gegratineerd' },
+          { n: 'Croque Madame', p: '9.50', o: 'Croque monsieur met gebakken ei' },
+          { n: 'Club Sandwich', p: '11.50', o: 'Kip, bacon, sla, tomaat, ei, mayonaise' },
+          { n: 'Broodje Americain', p: '7.50', o: 'Met uitjes en augurk' },
+          { n: 'Broodje Kaas', p: '6.50' },
         ],
       },
       {
-        titel: 'Onze specialiteit',
+        naam: 'Salades',
         items: [
-          g('Spaghetti van het huis', '9,50'),
-          g('Macaroni met ham en kaas', '10,50'),
-          g('Croque ’t Peerdeke (met spiegelei en spaghettisaus)', '6,50'),
-          g('Croque ’t Peerdeke - Garni', '7,00'),
-          g('Verse dagsoep van het huis', '2,00'),
-        ],
-      },
-      {
-        titel: 'Royco Minute Soep',
-        items: [
-          g('Royco Minute Soep - Asperges', '2,00'),
-          g('Royco Minute Soep - Champignons', '2,00'),
-          g('Royco Minute Soep - Erwten', '2,00'),
-          g('Royco Minute Soep - Groenten', '2,00'),
-          g('Royco Minute Soep - Kip', '2,00'),
-          g('Royco Minute Soep - Prei', '2,00'),
-          g('Royco Minute Soep - Tomaten', '2,00'),
-        ],
-      },
-      {
-        titel: 'Versnaperingen',
-        items: [
-          g('Chips - paprika', '1,30'),
-          g('Chips - zout', '1,30'),
-          g('Chocolade met nootjes', '1,30'),
-          g('Chocolade zonder nootjes', '1,30'),
-          g('Bifiworst', '1,30'),
-          g('Zwan met mosterd', '1,30'),
-        ],
-      },
-      {
-        titel: 'Borrelhapjes',
-        items: [g('Bordje Kaas', '3,20'), g('Bordje Salami', '3,20'), g('Bordje Kaas & Salami', '3,20')],
-      },
-    ],
-  },
-  {
-    id: 'zoet',
-    tab: 'Zoet',
-    intro: 'Pannenkoeken, warme appeltaart, coupes en milkshakes.',
-    groepen: [
-      {
-        titel: 'Pannenkoeken',
-        items: [
-          g('Pannenkoek met boter en suiker', '2,60'),
-          g('Pannenkoek met chocoladesaus', '3,20'),
-          g('Pannenkoek met ijs', '4,40'),
-          g('Pannenkoek met ijs & chocoladesaus & slagroom', '5,20'),
-          g('Pannenkoek met ijs & slagroom', '4,90'),
-          g('Pannenkoek met slagroom', '3,20'),
-        ],
-      },
-      {
-        titel: 'Gebak',
-        items: [
-          g('Warme appeltaart', '2,60'),
-          g('Warme appeltaart met ijs', '4,40'),
-          g('Warme appeltaart met ijs en slagroom', '4,90'),
-          g('Warme appeltaart met slagroom', '3,20'),
-        ],
-      },
-      {
-        titel: 'IJs',
-        items: [
-          g('Bananasplit', '6,20'),
-          g('Coupe Aardbeien (seizoen)', '6,20'),
-          g('Coupe Brésilliene', '5,20'),
-          g('Coupe Tricolor (aardbei-chocolade-vanille)', '5,20'),
-          g('Coupe Vanille', '3,70'),
-          g('Coupe Vers fruit (seizoen)', '6,20'),
-          g('Dame Blanche', '4,70'),
-          g('Kinderijsje', '2,70'),
-          g('Kinderijsje - Figuurtje', '3,00'),
-        ],
-      },
-      {
-        titel: 'Milkshakes',
-        items: [g('Aardbei', '3,70'), g('Banaan', '3,70'), g('Chocolade', '3,70'), g('Vanille', '3,70')],
-      },
-    ],
-  },
-  {
-    id: 'warm',
-    tab: 'Warme dranken',
-    intro: 'Koffie, thee, warme Cécémel en in het seizoen warme wijn.',
-    groepen: [
-      {
-        titel: 'Koffie',
-        items: [
-          g('Koffie - Expresso', '1,80'),
-          g('Koffie - décafiné', '1,80'),
-          g('Koffie Verkeerd', '2,30'),
-          g('Cappucino', '2,60'),
-          g('Irish Coffee (zelf bereid)', '5,20'),
-          g('Filliers Koffie', '4,20'),
-        ],
-      },
-      {
-        titel: 'Thee',
-        items: [
-          g('Thee - Green', '1,70'),
-          g('Thee - Citroen', '1,70'),
-          g('Thee - Kamille', '1,70'),
-          g('Thee - Linde', '1,70'),
-          g('Thee - Munt', '1,70'),
-          g('Thee - Natuur', '1,70'),
-          g('Thee - Rozenbottel', '1,70'),
-        ],
-      },
-      {
-        titel: 'Cécémel',
-        items: [
-          g('Warme Cécémel', '1,90'),
-          g('Warme Cécémel met slagroom', '2,40'),
-          g('Warme Cécémel met Amaretto', '4,70'),
-          g('Warme Cécémel met Baileys', '4,70'),
-          g('Warme Cécémel met Cointreau', '4,70'),
-        ],
-      },
-      {
-        titel: 'Onze specialiteit',
-        items: [g('Warme wijn van het huis (seizoen)', '3,20')],
-      },
-    ],
-  },
-  {
-    id: 'fris',
-    tab: 'Frisdranken & sappen',
-    intro: 'Frisdranken, water en vers geperst sap.',
-    groepen: [
-      {
-        titel: 'Frisdranken',
-        items: [
-          g('Appletise (zonder suiker)', '2,70'),
-          g('Canada Dry', '1,90'),
-          g('Cecemel', '1,80'),
-          g('Chaudfontaine Bruis', '1,70'),
-          g('Chaudfontaine Plat', '1,70'),
-          g('Coca Cola', '1,70'),
-          g('Coca Cola Light', '1,70'),
-          g('Coca Cola Zero', '1,70'),
-          g('Fanta Orange', '1,70'),
-          g('Fristi', '1,90'),
-          g('Gini Bitter Lemon', '1,90'),
-          g('Ice Tea - Lipton', '1,90'),
-          g('Ice Tea Zero - Lipton', '1,90'),
-          g('Looza Ace', '2,20'),
-          g('Looza Ananassap', '2,20'),
-          g('Looza Appel', '2,20'),
-          g('Looza Appel/Kers', '2,20'),
-          g('Looza Sinaas', '2,20'),
-          g('Looza Tomatensap', '2,20'),
-          g('Perrier', '2,00'),
-          g('Schweppes Agrum', '2,00'),
-          g('Schweppes Tonic', '2,00'),
-          g('Sprite', '1,70'),
-        ],
-      },
-      {
-        titel: 'Verse vruchtensappen',
-        items: [g('Citroen', '3,20'), g('Sinaas', '3,20'), g('Sinaas-Citroen', '3,20')],
-      },
-    ],
-  },
-  {
-    id: 'bier',
-    tab: 'Bieren',
-    intro: 'Van het vat, op fles en alcoholvrij.',
-    groepen: [
-      {
-        titel: 'Bieren van het vat',
-        items: [
-          g('Jupiler (25cl)', '1,70'),
-          g('Jupiler (33cl)', '2,20'),
-          g('Jupiler (50cl)', '3,40'),
-          g('Ename Blond', '2,70'),
-          g('Hoegaarden', '1,80'),
-          g('Leffe Blond', '2,70'),
-        ],
-      },
-      {
-        titel: 'Bieren op fles',
-        items: [
-          g('Bass Pale Ale', '2,40'),
-          g('Bush 12°', '3,20'),
-          g('Carlsberg', '2,20'),
-          g('Chimay Rood 7° (Bruin)', '2,70'),
-          g('Chimay Wit 8° (Blond)', '3,20'),
-          g('Chimay Blauw 9° (Bruin)', '3,20'),
-          g('Ciney Blond', '2,40'),
-          g('Ciney Bruin', '2,40'),
-          g('Duchesse de Bourgogne', '2,20'),
-          g('Duvel', '2,70'),
-          g('Ename Tripel', '3,00'),
-          g('Export Kruger - Bockor', '2,20'),
-          g('Framboise Mort Subite', '2,70'),
-          g('Gordon Scotch', '3,00'),
-          g('Grimbergen Blond', '2,70'),
-          g('Grimbergen Bruin', '2,70'),
-          g('Gueuze Mort Subite', '2,00'),
-          g('Guiness - Stout', '3,00'),
-          g('Hapkin', '2,70'),
-          g('Hommelbier', '2,50'),
-          g('Karmeliet Tripel', '3,00'),
-          g('Kasteelbier Triple', '3,00'),
-          g('Kasteelbier Bruin', '3,00'),
-          g('Kriek Mort Subite', '2,20'),
-          g('La Chouffe', '3,00'),
-          g('Leffe Bruin', '2,70'),
-          g('Maes Pils', '1,70'),
-          g('Orval', '3,00'),
-          g('Palm', '2,20'),
-          g('Rodenbach', '2,10'),
-          g('Sint-Bernardus Tripel 7,5°', '2,70'),
-          g('Sint-Bernardus Prior 8° (Bruin)', '2,70'),
-          g('Sint-Bernardus Abt 12° (Bruin)', '3,00'),
-          g('Westmalle Dubbel (Bruin)', '2,70'),
-          g('Westmalle Tripel (Blond)', '3,00'),
-        ],
-      },
-      {
-        titel: 'Alcoholvrije bieren',
-        items: [
-          g('Hoegaarden Rosée 0,0%', '2,20'),
-          g('Hoegaarden 0,0%', '2,00'),
-          g('Palm Green', '2,20'),
-          g('Jupiler n.a', '2,00'),
+          { n: 'Salade Geitenkaas', p: '14.50', o: 'Warme geitenkaas, honing, noten, balsamico' },
+          { n: 'Caesar Salade', p: '13.50', o: 'Kip, parmezaan, croutons, caesar dressing' },
+          { n: 'Salade met Garnalen', p: '15.50', o: 'Grijze garnalen, cocktailsaus, ei' },
         ],
       },
     ],
   },
   {
-    id: 'aperitief',
-    tab: 'Aperitieven & sterke dranken',
-    intro: 'Aperitieven, wijn en bubbels, en iets sterkers voor achteraf.',
+    titel: 'Warme Gerechten',
     groepen: [
       {
-        titel: 'Aperitieven',
+        naam: 'Vlaamse Klassiekers',
         items: [
-          g('Campari Orange', '5,50'),
-          g('Kirr', '2,50'),
-          g('Martini Fiero', '2,50'),
-          g('Martini Rood', '2,50'),
-          g('Martini Wit', '2,50'),
-          g('Passoa Orange', '5,50'),
-          g('Pineau des Charentes', '2,50'),
-          g('Porto Rood', '2,50'),
-          g('Porto Wit', '2,50'),
-          g('Picon', '4,60'),
-          g('Pisang Orange', '5,50'),
-          g('Ricard', '3,60'),
-          g('Safari Orange', '5,50'),
-          g('Sherry', '2,50'),
-          g('Sangria Rood - Groot (seizoen)', '5,00'),
-          g('Sangria Wit - Groot (seizoen)', '5,00'),
-          g('Wijn Rood', '2,50'),
-          g('Wijn Rosé', '2,50'),
-          g('Wijn Wit', '2,50'),
-          g('Cava', '4,20'),
-          g('Cava (fles)', '25,00'),
-          g('Champagne (fles)', '36,00'),
+          { n: 'Stoofvlees', p: '18.50', o: 'Met frietjes en seizoenssalade' },
+          { n: 'Vol-au-Vent', p: '17.50', o: 'Huisgemaakte vol-au-vent met frietjes' },
+          { n: 'Konijn met Pruimen', p: '19.50', o: 'Gestoofd konijn, frietjes en appelmoes' },
+          { n: 'Mosselen (seizoen)', p: 'MP', o: 'Bereiding naar keuze, met frietjes' },
         ],
       },
       {
-        titel: 'Sterke dranken',
+        naam: 'Steaks & Grillades',
         items: [
-          g('Amaretto', '3,50'),
-          g('Bacardi Rhum', '3,50'),
-          g('Baileys', '3,50'),
-          g('Batida de Coco', '3,50'),
-          g('Cognac 30°', '2,00'),
-          g('Cognac Bisquit', '4,00'),
-          g('Graanjenever', '2,00'),
-          g('Cointreau', '4,50'),
-          g('Gin Gordon', '3,50'),
-          g('Graanjenever Filliers', '2,00'),
-          g('Grand Marnier', '4,50'),
-          g('Jenever - Appel', '2,00'),
-          g('Jenever - Bessen', '2,00'),
-          g('Jenever - Kersen', '2,00'),
-          g('Jenever - Vanille', '2,00'),
-          g('Whisky Chivas', '5,50'),
-          g('Whisky Famous Grouse', '4,50'),
-          g('Whisky Jack Daniels', '5,50'),
-          g('Whisky J&B', '4,50'),
-          g('Wortegemsen Citroenjenever van het huis', '2,00'),
-          g('Wodka Absolut', '5,00'),
+          { n: 'Ribeye Steak', p: '24.50', o: 'Ca. 250g, met pepersaus of bearnaise' },
+          { n: 'Entrecote', p: '22.50', o: 'Ca. 200g, met kruidenboter' },
+          { n: 'Spareribs', p: '19.50', o: 'Halve rack met barbecuesaus en frietjes' },
+          { n: 'Kippenbrochette', p: '16.50', o: 'Met currysaus en rijst of frietjes' },
+        ],
+      },
+      {
+        naam: 'Burgers',
+        items: [
+          { n: 'Hertogburger', p: '15.50', o: 'Rundsburger, cheddar, bacon, ui, sla, tomaat, frietjes' },
+          { n: 'Kipburger', p: '14.50', o: 'Gegrilde kip, sla, tomaat, mayonaise, frietjes' },
+          { n: 'Veggie Burger', p: '14.50', o: 'Groenteburger met halloumi, frietjes' },
+        ],
+      },
+    ],
+  },
+  {
+    titel: 'Hapjes & Voorgerechten',
+    groepen: [
+      {
+        naam: 'Om te Delen',
+        items: [
+          { n: 'Hapjesplank', p: '14.50', o: 'Kroketjes, bitterballen, uienringen, loempia, dips' },
+          { n: 'Charcuterieplank', p: '16.50', o: 'Vleeswaren, kaas, brood, mosterd' },
+          { n: 'Kaasplank', p: '15.50', o: 'Selectie Vlaamse kazen, vijgen, noten, brood' },
+          { n: 'Bruchetta', p: '9.50', o: 'Geroosterd brood, tomaat, basilicum, olijfolie' },
+        ],
+      },
+      {
+        naam: 'Kleine Hapjes',
+        items: [
+          { n: 'Kroketten (6st.)', p: '8.50', o: 'Huisgemaakte kroketten' },
+          { n: 'Garnaalkroketten (4st.)', p: '12.50', o: 'Grijze garnalen' },
+          { n: 'Lookbrood', p: '6.50' },
+          { n: 'Uienringen', p: '7.50', o: 'Met mayonaise' },
+        ],
+      },
+    ],
+  },
+  {
+    titel: 'Desserts & Tea-room',
+    groepen: [
+      {
+        naam: 'Desserts',
+        items: [
+          { n: 'Dame Blanche', p: '7.50', o: 'Vanille-ijs, warme chocoladesaus, slagroom' },
+          { n: 'Tiramisu', p: '7.50', o: 'Huisgemaakt' },
+          { n: 'Crème Brûlée', p: '8.50' },
+          { n: 'IJs (3 bollen)', p: '6.50', o: 'Vraag naar de smaken' },
+        ],
+      },
+      {
+        naam: 'Koffie & Gebak',
+        items: [
+          { n: 'Koffie/Thee', p: '2.80' },
+          { n: 'Cappuccino', p: '3.50' },
+          { n: 'Latte Macchiato', p: '4.00' },
+          { n: 'Warme Chocolademelk', p: '3.80' },
+          { n: 'Gebak van de Dag', p: '4.50', o: 'Met koffie of thee: €6.50' },
+          { n: 'Wafel', p: '5.50', o: 'Met slagroom en poedersuiker' },
+        ],
+      },
+      {
+        naam: 'Kinderkaart',
+        items: [
+          { n: 'Kipnuggets met Frietjes', p: '9.50' },
+          { n: 'Mini-Burger met Frietjes', p: '9.50' },
+          { n: 'Spaghetti Bolognaise', p: '9.50' },
+          { n: 'Pannenkoek', p: '5.50', o: 'Met suiker of stroop' },
+        ],
+      },
+    ],
+  },
+  {
+    titel: 'Dranken',
+    groepen: [
+      {
+        naam: 'Bieren',
+        items: [
+          { n: 'Pils (25cl)', p: '2.80' },
+          { n: 'Trappist (33cl)', p: '4.50' },
+          { n: 'Westmalle Dubbel/Tripel', p: '4.80' },
+          { n: 'St. Bernardus 12', p: '5.20' },
+          { n: 'Speciaalbier', p: 'V.A. 3.50' },
+        ],
+      },
+      {
+        naam: 'Frisdranken',
+        items: [
+          { n: 'Coca-Cola / Fanta / Sprite', p: '2.80' },
+          { n: 'Plat / Bruisend Water', p: '2.50' },
+          { n: 'Fruitsap', p: '3.20' },
+          { n: 'Ice Tea', p: '3.00' },
+        ],
+      },
+      {
+        naam: 'Wijnen (per glas)',
+        items: [
+          { n: 'Huiswijn Wit', p: '4.50' },
+          { n: 'Huiswijn Rood', p: '4.50' },
+          { n: 'Cava / Prosecco', p: '5.50' },
+          { n: 'Fles Huiswijn', p: '18.50' },
+        ],
+      },
+      {
+        naam: 'Cocktails',
+        items: [
+          { n: 'Mojito', p: '9.50', o: 'Rum, munt, limoen, bruiswater' },
+          { n: 'Gin-Tonic', p: '9.00', o: 'Diverse gins beschikbaar' },
+          { n: 'Aperol Spritz', p: '8.50', o: 'Aperol, prosecco, bruiswater' },
+          { n: 'Moscow Mule', p: '9.50', o: 'Vodka, gemberbier, limoen' },
         ],
       },
     ],
