@@ -326,27 +326,44 @@ function VideoSection() {
   const vidRef = useRef<HTMLVideoElement>(null);
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   
+  useEffect(() => {
+    const video = vidRef.current;
+    if (!video || prefersReducedMotion) return;
+    
+    // Ensure video plays when in view
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [prefersReducedMotion]);
+  
   return (
     <section id="sfeer" className="full full--video" aria-label="Sfeerbeelden">
-      <div className="video-wrap">
-        {!prefersReducedMotion && (
-          <video
-            ref={vidRef}
-            className="video-bg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster="/video/sfeer-poster.jpg"
-          >
-            <source src="/video/sfeer.webm" type="video/webm" />
-            <source src="/video/sfeer.mp4" type="video/mp4" />
-          </video>
-        )}
-        {prefersReducedMotion && (
-          <img src="/video/sfeer-poster.jpg" alt="Eetcafé Den Hertog sfeerbeeld" className="video-poster" />
-        )}
-      </div>
+      {!prefersReducedMotion ? (
+        <video
+          ref={vidRef}
+          className="video-bg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/video/sfeer-poster.jpg"
+        >
+          <source src="/video/sfeer.webm" type="video/webm" />
+          <source src="/video/sfeer.mp4" type="video/mp4" />
+        </video>
+      ) : (
+        <img src="/video/sfeer-poster.jpg" alt="Eetcafé Den Hertog sfeerbeeld" className="video-poster" />
+      )}
     </section>
   );
 }
@@ -606,8 +623,8 @@ function Troeven() {
             <p className="p">Rolstoeltoegankelijk.</p>
           </div>
           <div className="item" data-reveal="">
-            <h3 className="t-xs">Het Pand</h3>
-            <p className="p">{contact.street}, in Poperinge.</p>
+            <h3 className="t-xs">Terras & Speeltuin</h3>
+            <p className="p">Gezellig terras met speeltoestellen voor de kids</p>
           </div>
         </div>
       </div>
@@ -622,7 +639,7 @@ function Uren({ vandaag }: { vandaag: number | null }) {
         <p className="eyebrow" data-reveal="">
           Openingsuren
         </p>
-        <Split className="t-l">Zes dagen open.</Split>
+        <Split className="t-l">Welkom elke dag behalve dinsdag.</Split>
         <p className="p dim" data-reveal="">
           Dinsdag is ’t Den Hertog gesloten.
         </p>
@@ -750,9 +767,17 @@ function Footer() {
         </div>
         <div>
           <p className="eyebrow">Uren</p>
-          <span>Ma, wo, do, za 09–21</span>
-          <span>Vr 09–22 · Zo 10–20</span>
-          <span>Di gesloten</span>
+          {getSeason() === 'winter' ? (
+            <>
+              <span>Wo, do 10:30–18:30</span>
+              <span>Vr–zo 10:30–21:00</span>
+            </>
+          ) : (
+            <>
+              <span>Ma, wo–zo 10:30–21:00</span>
+              <span>Di gesloten</span>
+            </>
+          )}
         </div>
         <div>
           <p className="eyebrow">Menu</p>
@@ -774,7 +799,7 @@ function Footer() {
       </div>
       <div className="foot__bot">
         <span>© {new Date().getFullYear()} ’t Den Hertog · Eetcafé in Poperinge</span>
-        <span>BTW BE 0000.000.000</span>
+        <span>BTW BE1037.576.039</span>
         <span className="foot__credit">
           Gebrouwen door{' '}
           <a href="https://onlinedesign.be" target="_blank" rel="noopener">
