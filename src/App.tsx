@@ -262,7 +262,7 @@ function Header() {
             </ul>
             <div className="menu__aside">
               <div className="menu__img">
-                <Foto img="interieur" mode="static" sizes="360px" decorative />
+                <Foto img="interieur-bank" mode="static" sizes="360px" decorative />
               </div>
               <div className="menu__meta">
                 <span className="eyebrow dim">Taverne in Het Pand</span>
@@ -393,7 +393,7 @@ function Intro() {
         </Btn>
       </div>
       <div className="intro__img">
-        <Foto img="uithangbord" mode="zoom" sizes="(max-width: 767px) 90vw, (max-width: 1024px) 60vw, 560px" />
+        <Foto img="interieur-dressoir" mode="zoom" sizes="(max-width: 767px) 90vw, (max-width: 1024px) 60vw, 560px" />
       </div>
     </section>
   );
@@ -416,7 +416,7 @@ function Aanbod() {
   return (
     <section id="aanbod" className="split">
       <div className="split__img">
-        <Foto img="wafels" sizes="(max-width: 1024px) 100vw, 50vw" />
+        <Foto img="food-zalm" sizes="(max-width: 1024px) 100vw, 50vw" />
       </div>
       <div className="split__txt">
         <div className="split__top">
@@ -552,7 +552,7 @@ function Kaart() {
 function Toog() {
   return (
     <section className="full full--toog" aria-label="Aan de toog">
-      <Foto img="toog-l" mobile="toog" />
+      <Foto img="terras-tuin" mobile="toog" />
       <div className="full__c">
         <p className="eyebrow" data-reveal="">
           De toog
@@ -570,7 +570,7 @@ function Troeven() {
   return (
     <section id="troeven" className="split split--rev split--salie">
       <div className="split__img">
-        <Foto img="interieur" sizes="(max-width: 1024px) 100vw, 50vw" />
+        <Foto img="interieur-bank" sizes="(max-width: 1024px) 100vw, 50vw" />
       </div>
       <div className="split__txt">
         <div className="split__top">
