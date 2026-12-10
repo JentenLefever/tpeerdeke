@@ -121,7 +121,7 @@ export function Reserveer({ email, phoneDisplay, phoneHref, uren }: Props) {
     const lijnen = [
       'Dag,',
       '',
-      'Graag reserveer ik een tafel bij ’t Peerdeke.',
+      'Graag reserveer ik een tafel bij ’t Den Hertog.',
       '',
       `Naam: ${v('naam')}`,
       `Telefoon: ${v('telefoon')}`,

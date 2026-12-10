@@ -103,16 +103,30 @@ function Btn({ href, children, dark = false, ext = false }: { href: string; chil
 
 // Echte foto's van de zaak (WebP, meerdere breedtes).
 const IMG: Record<string, { w: number[]; alt: string }> = {
-  hero: { w: [480, 800, 1280, 1920], alt: 'Zonnig terras van ’t Peerdeke in Het Pand, vol gasten onder de parasols' },
-  'hero-m': { w: [480, 640, 828, 1080], alt: 'Zonnig terras van ’t Peerdeke in Het Pand, vol gasten onder de parasols' },
-  uithangbord: { w: [480, 800, 1086], alt: 'Uithangbord van taverne ’t Peerdeke met de paardenkop' },
-  wafels: { w: [480, 800, 1086], alt: 'Twee Brusselse wafels met poedersuiker, vanille-ijs en slagroom' },
-  interieur: { w: [480, 800, 1448], alt: 'Interieur met lederen stoelen, houten tafels en grote ramen naar het plein' },
-  toog: { w: [480, 800, 1080], alt: 'Houten toog van ’t Peerdeke met biertap, rekken vol glazen en hanglampen' },
-  'toog-l': { w: [800, 1280, 1824], alt: 'De houten toog van ’t Peerdeke met biertap, koffiemachine en rekken vol glazen' },
+  hero: { w: [480, 800, 1280, 1920], alt: 'Voorgevel van Eetcafé Den Hertog, Poperinge' },
+  'hero-m': { w: [480, 800, 1280, 1920], alt: 'Rustiek interieur Den Hertog' },
+  'interieur-dressoir': { w: [480, 800, 1280], alt: 'Antiek dressoir met spiegel' },
+  'interieur-bank': { w: [480, 800, 1280], alt: 'Gezellig interieur met houten bank' },
+  toog: { w: [480, 800, 1280], alt: 'Bar met bierkranen en glazen' },
+  bediening: { w: [480, 800, 1280], alt: 'Vriendelijke bediening' },
+  'terras-blauw': { w: [480, 800, 1280, 1920], alt: 'Zonnig terras met blauwe stoelen' },
+  'terras-tuin': { w: [480, 800, 1280], alt: 'Terras met parasol en speeltuin' },
+  'terras-gevel': { w: [480, 800, 1280], alt: 'Terras voor de gevel' },
+  speeltoren: { w: [480, 800, 1280], alt: 'Houten speeltoren met glijbaan' },
+  dino: { w: [480, 800, 1280], alt: 'Dinosaurus springkasteel' },
+  speeltuin: { w: [480, 800, 1280], alt: 'Speeltuin met springkastelen' },
+  'food-zalm': { w: [480, 800, 1280], alt: 'Zalm met frieten en salade' },
+  'food-gratinee': { w: [480, 800, 1280], alt: 'Gegratineerd gerecht' },
+  'food-sliders': { w: [480, 800, 1280], alt: 'Mini-burgers met frieten' },
+  'food-stoofvlees': { w: [480, 800, 1086], alt: 'Vlaams stoofvlees' },
+  'food-burger': { w: [480, 800, 1086], alt: 'Burger met uienringen' },
+  'food-hapjes': { w: [480, 800, 1086], alt: 'Hapjesplank' },
+  'drinks-cocktail': { w: [480, 800, 1086], alt: 'Cocktail aan de toog' },
+  'drinks-moscow': { w: [480, 800, 1086], alt: 'Moscow Mules' },
+  tearoom: { w: [480, 800, 1086], alt: 'Koffie en gebak' },
 };
-const srcSet = (n: string) => IMG[n].w.map((w) => `/img/${n}-${w}.webp ${w}w`).join(', ');
-const src = (n: string) => `/img/${n}-${IMG[n].w[IMG[n].w.length - 1]}.webp`;
+const srcSet = (n: string) => IMG[n]?.w?.map((w) => `/img/${n}-${w}.webp ${w}w`).join(', ');
+const src = (n: string) => IMG[n]?.w ? `/img/${n}-${IMG[n].w[IMG[n].w.length - 1]}.webp` : '';
 
 function Foto({ img, mobile, sizes = '100vw', mode = 'parallax', shade = false, eager = false, decorative = false }: { img: string; mobile?: string; sizes?: string; mode?: 'parallax' | 'zoom' | 'static'; shade?: boolean; eager?: boolean; decorative?: boolean }) {
   const data = mode === 'parallax' ? { 'data-parallax': '' } : mode === 'zoom' ? { 'data-zoom': '' } : {};
@@ -125,7 +139,7 @@ function Foto({ img, mobile, sizes = '100vw', mode = 'parallax', shade = false, 
             src={src(img)}
             srcSet={srcSet(img)}
             sizes={sizes}
-            alt={decorative ? '' : IMG[img].alt}
+            alt={decorative ? '' : (IMG[img]?.alt || '')}
             loading={eager ? 'eager' : 'lazy'}
             decoding={eager ? 'sync' : 'async'}
             {...(eager ? { fetchPriority: 'high' as const } : {})}
@@ -155,7 +169,7 @@ function Preloader() {
             <span className="eyebrow">Warm</span>
           </div>
           <div className="pre__mark">
-            <span className="t-s">’t Peerdeke</span>
+            <span className="t-s">’t Den Hertog</span>
           </div>
           <div className="pre__half">
             <span className="eyebrow">Gezellig</span>
@@ -238,9 +252,9 @@ function Header() {
           <button type="button" className="hdr__call" aria-haspopup="dialog" onClick={() => { setOpen(false); openReserveer(); }}>
             Reserveer
           </button>
-          <a href="#top" className="hdr__logo" aria-label="’t Peerdeke, naar boven" onClick={() => setOpen(false)}>
+          <a href="#top" className="hdr__logo" aria-label="’t Den Hertog, naar boven" onClick={() => setOpen(false)}>
             <Logo className="hdr__logo-mark" />
-            <span>’t Peerdeke</span>
+            <span>’t Den Hertog</span>
           </a>
           <button ref={togRef} type="button" className="hdr__tog" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Menu sluiten' : 'Menu openen'} onClick={() => setOpen((o) => !o)}>
             <i />
@@ -265,7 +279,7 @@ function Header() {
                 <Foto img="interieur-bank" mode="static" sizes="360px" decorative />
               </div>
               <div className="menu__meta">
-                <span className="eyebrow dim">Taverne in Het Pand</span>
+                <span className="eyebrow dim">Eetcafé in Poperinge</span>
                 <span>
                   {contact.street}, {contact.city}
                 </span>
@@ -378,7 +392,7 @@ function Intro() {
   return (
     <section id="over" className="wrap intro">
       <p className="eyebrow" data-reveal="">
-        ’t Peerdeke
+        ’t Den Hertog
       </p>
       <Split className="t-m">Geniet van huisgemaakte gerechten, een gezellig terras en warme sfeer in hartje Poperinge.</Split>
       <div className="intro__q" data-reveal="">
@@ -425,7 +439,7 @@ function Aanbod() {
           </p>
           <Split className="t-l">Koffie, pintje, honger.</Split>
           <p className="p split__lead" data-reveal="">
-            ’t Peerdeke is een café-tearoom zoals je ze graag tegenkomt: gezellig, ongedwongen en midden in Het Pand in Waregem. Kom binnen voor een goeie koffie, een fris getapt pintje of iets lekkers als de honger opspeelt. Even op adem komen tijdens het winkelen of rustig bijpraten met vrienden, hier kan het allemaal.
+            ’t Den Hertog is een eetcafé in hartje Poperinge met een gezellig terras en speeltuin voor de kids. Bij ons vind je huisgemaakte gerechten, een warme sfeer waar iedereen welkom is – inclusief je trouwe viervoeter.
           </p>
         </div>
         <div className="split__bottom">
@@ -593,7 +607,7 @@ function Troeven() {
           </div>
           <div className="item" data-reveal="">
             <h3 className="t-xs">Het Pand</h3>
-            <p className="p">{contact.street}, in Het Pand in Waregem.</p>
+            <p className="p">{contact.street}, in Poperinge.</p>
           </div>
         </div>
       </div>
@@ -610,7 +624,7 @@ function Uren({ vandaag }: { vandaag: number | null }) {
         </p>
         <Split className="t-l">Zes dagen open.</Split>
         <p className="p dim" data-reveal="">
-          Dinsdag is ’t Peerdeke gesloten.
+          Dinsdag is ’t Den Hertog gesloten.
         </p>
         <div data-reveal="">
           <Btn href={contact.phoneHref} dark>
@@ -638,7 +652,7 @@ function Locatie() {
           <p className="eyebrow" data-reveal="">
             Locatie & contact
           </p>
-          <Split className="t-l">In Het Pand, Waregem.</Split>
+          <Split className="t-l">Lenestraat 27, Poperinge.</Split>
         </div>
         <div className="loc__rows" data-rows="">
           <div>
@@ -660,7 +674,7 @@ function Locatie() {
           <div>
             <span className="eyebrow dim">Socials</span>
             <span className="socials">
-              <a href={socials.fb} target="_blank" rel="noopener" aria-label="’t Peerdeke op Facebook (opent in een nieuw venster)">
+              <a href={socials.fb} target="_blank" rel="noopener" aria-label="’t Den Hertog op Facebook (opent in een nieuw venster)">
                 Facebook
               </a>
             </span>
@@ -673,14 +687,14 @@ function Locatie() {
         </div>
       </div>
       <div className="loc__map" data-zoom="">
-        <iframe title="Kaart: ’t Peerdeke, Pand 255-257, Waregem" src={contact.map} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        <iframe title="Kaart: ’t Den Hertog, Lenestraat 27, Poperinge" src={contact.map} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
       </div>
     </section>
   );
 }
 
 function Footer() {
-  const merk = '’t Peerdeke';
+  const merk = '’t Den Hertog';
   const markRef = useRef<HTMLDivElement>(null);
   // Woordmerk exact binnen de container laten passen (nooit tegen of over de rand)
   useEffect(() => {
@@ -716,7 +730,7 @@ function Footer() {
     <footer className="foot">
       <div className="foot__brand">
         <Logo className="foot__logo" light />
-        <span className="t-s">’t Peerdeke</span>
+        <span className="t-s">’t Den Hertog</span>
       </div>
       <div className="foot__top">
         <div>
@@ -759,7 +773,7 @@ function Footer() {
         </span>
       </div>
       <div className="foot__bot">
-        <span>© {new Date().getFullYear()} ’t Peerdeke · Taverne in Het Pand</span>
+        <span>© {new Date().getFullYear()} ’t Den Hertog · Eetcafé in Poperinge</span>
         <span>BTW BE 0000.000.000</span>
         <span className="foot__credit">
           Gebrouwen door{' '}
