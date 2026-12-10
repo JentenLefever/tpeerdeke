@@ -14,8 +14,11 @@ const contact = {
   map: 'https://www.google.com/maps?q=Lenestraat+27,+8970+Poperinge&output=embed',
 };
 
-const FB_URL = 'https://www.facebook.com/share/1EeUJkyH7Q/';
-const INSTA_URL = 'https://www.instagram.com/eetcafedenhertog';
+// Social media links
+const socials = {
+  fb: 'https://www.facebook.com/share/1EeUJkyH7Q/',
+  insta: 'https://www.instagram.com/eetcafedenhertog',
+};
 
 // Seizoensgebonden openingsuren (winter = sept-feb, zomer = maart-aug)
 // js = Date.getDay(), 0 = zondag
@@ -96,7 +99,7 @@ function Btn({ href, children, dark = false, ext = false }: { href: string; chil
   );
 }
 
-const FB_URL = 'https://www.facebook.com/share/1GrMia19oQ/';
+// Social links moved to socials object above
 
 // Echte foto's van de zaak (WebP, meerdere breedtes).
 const IMG: Record<string, { w: number[]; alt: string }> = {
@@ -146,21 +149,21 @@ function Preloader() {
   return (
     <div className="pre" aria-hidden="true">
       <div className="pre__in">
-        <Kop className="pre__kop" draw />
+        <Logo className="pre__logo" />
         <div className="pre__row">
           <div className="pre__half">
-            <span className="eyebrow">Koffie</span>
+            <span className="eyebrow">Warm</span>
           </div>
           <div className="pre__mark">
             <span className="t-s">’t Peerdeke</span>
           </div>
           <div className="pre__half">
-            <span className="eyebrow">Pintje</span>
+            <span className="eyebrow">Gezellig</span>
           </div>
         </div>
       </div>
       <p className="pre__line eyebrow">
-        <span style={{ display: 'block' }}>Het Pand · Waregem</span>
+        <span style={{ display: 'block' }}>Eetcafé · Poperinge</span>
       </p>
     </div>
   );
@@ -236,7 +239,7 @@ function Header() {
             Reserveer
           </button>
           <a href="#top" className="hdr__logo" aria-label="’t Peerdeke, naar boven" onClick={() => setOpen(false)}>
-            <Kop className="hdr__kop" />
+            <Logo className="hdr__logo-mark" />
             <span>’t Peerdeke</span>
           </a>
           <button ref={togRef} type="button" className="hdr__tog" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Menu sluiten' : 'Menu openen'} onClick={() => setOpen((o) => !o)}>
@@ -627,7 +630,7 @@ function Locatie() {
           <div>
             <span className="eyebrow dim">Socials</span>
             <span className="socials">
-              <a href={FB_URL} target="_blank" rel="noopener" aria-label="’t Peerdeke op Facebook (opent in een nieuw venster)">
+              <a href={socials.fb} target="_blank" rel="noopener" aria-label="’t Peerdeke op Facebook (opent in een nieuw venster)">
                 Facebook
               </a>
             </span>
@@ -682,7 +685,7 @@ function Footer() {
   return (
     <footer className="foot">
       <div className="foot__brand">
-        <Kop className="foot__kop" />
+        <Logo className="foot__logo" light />
         <span className="t-s">’t Peerdeke</span>
       </div>
       <div className="foot__top">
@@ -695,7 +698,7 @@ function Footer() {
           <p className="eyebrow">Contact</p>
           <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          <a href={FB_URL} target="_blank" rel="noopener" className="fb" aria-label="Facebook">
+          <a href={socials.fb} target="_blank" rel="noopener" className="fb" aria-label="Facebook">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path fill="currentColor" d="M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6V21h3.1z" />
             </svg>

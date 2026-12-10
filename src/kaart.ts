@@ -11,21 +11,25 @@ export interface Gerecht {
 }
 
 export interface Groep {
-  naam: string;
+  titel: string;  // groepnaam
   items: Gerecht[];
 }
 
 export interface Rubriek {
-  titel: string;
+  id: string;     // voor tabs
+  tab: string;    // tab-label
+  titel: string;  // volledige titel
   groepen: Groep[];
 }
 
 export const KAART: Rubriek[] = [
   {
+    id: 'lunch',
+    tab: 'Lunch',
     titel: 'Lunch',
     groepen: [
       {
-        naam: 'Broodjes & Tosti's',
+        titel: "Broodjes & Tosti's",
         items: [
           { n: 'Croque Monsieur', p: '8.50', o: 'Belegd brood met ham en kaas, gegratineerd' },
           { n: 'Croque Madame', p: '9.50', o: 'Croque monsieur met gebakken ei' },
@@ -35,7 +39,7 @@ export const KAART: Rubriek[] = [
         ],
       },
       {
-        naam: 'Salades',
+        titel: 'Salades',
         items: [
           { n: 'Salade Geitenkaas', p: '14.50', o: 'Warme geitenkaas, honing, noten, balsamico' },
           { n: 'Caesar Salade', p: '13.50', o: 'Kip, parmezaan, croutons, caesar dressing' },
@@ -45,10 +49,12 @@ export const KAART: Rubriek[] = [
     ],
   },
   {
+    id: 'warm',
+    tab: 'Warme Gerechten',
     titel: 'Warme Gerechten',
     groepen: [
       {
-        naam: 'Vlaamse Klassiekers',
+        titel: 'Vlaamse Klassiekers',
         items: [
           { n: 'Stoofvlees', p: '18.50', o: 'Met frietjes en seizoenssalade' },
           { n: 'Vol-au-Vent', p: '17.50', o: 'Huisgemaakte vol-au-vent met frietjes' },
@@ -57,7 +63,7 @@ export const KAART: Rubriek[] = [
         ],
       },
       {
-        naam: 'Steaks & Grillades',
+        titel: 'Steaks & Grillades',
         items: [
           { n: 'Ribeye Steak', p: '24.50', o: 'Ca. 250g, met pepersaus of bearnaise' },
           { n: 'Entrecote', p: '22.50', o: 'Ca. 200g, met kruidenboter' },
@@ -66,7 +72,7 @@ export const KAART: Rubriek[] = [
         ],
       },
       {
-        naam: 'Burgers',
+        titel: 'Burgers',
         items: [
           { n: 'Hertogburger', p: '15.50', o: 'Rundsburger, cheddar, bacon, ui, sla, tomaat, frietjes' },
           { n: 'Kipburger', p: '14.50', o: 'Gegrilde kip, sla, tomaat, mayonaise, frietjes' },
@@ -76,10 +82,12 @@ export const KAART: Rubriek[] = [
     ],
   },
   {
+    id: 'hapjes',
+    tab: 'Hapjes',
     titel: 'Hapjes & Voorgerechten',
     groepen: [
       {
-        naam: 'Om te Delen',
+        titel: 'Om te Delen',
         items: [
           { n: 'Hapjesplank', p: '14.50', o: 'Kroketjes, bitterballen, uienringen, loempia, dips' },
           { n: 'Charcuterieplank', p: '16.50', o: 'Vleeswaren, kaas, brood, mosterd' },
@@ -88,7 +96,7 @@ export const KAART: Rubriek[] = [
         ],
       },
       {
-        naam: 'Kleine Hapjes',
+        titel: 'Kleine Hapjes',
         items: [
           { n: 'Kroketten (6st.)', p: '8.50', o: 'Huisgemaakte kroketten' },
           { n: 'Garnaalkroketten (4st.)', p: '12.50', o: 'Grijze garnalen' },
@@ -99,10 +107,12 @@ export const KAART: Rubriek[] = [
     ],
   },
   {
+    id: 'desserts',
+    tab: 'Desserts',
     titel: 'Desserts & Tea-room',
     groepen: [
       {
-        naam: 'Desserts',
+        titel: 'Desserts',
         items: [
           { n: 'Dame Blanche', p: '7.50', o: 'Vanille-ijs, warme chocoladesaus, slagroom' },
           { n: 'Tiramisu', p: '7.50', o: 'Huisgemaakt' },
@@ -111,7 +121,7 @@ export const KAART: Rubriek[] = [
         ],
       },
       {
-        naam: 'Koffie & Gebak',
+        titel: 'Koffie & Gebak',
         items: [
           { n: 'Koffie/Thee', p: '2.80' },
           { n: 'Cappuccino', p: '3.50' },
@@ -122,7 +132,7 @@ export const KAART: Rubriek[] = [
         ],
       },
       {
-        naam: 'Kinderkaart',
+        titel: 'Kinderkaart',
         items: [
           { n: 'Kipnuggets met Frietjes', p: '9.50' },
           { n: 'Mini-Burger met Frietjes', p: '9.50' },
@@ -133,10 +143,12 @@ export const KAART: Rubriek[] = [
     ],
   },
   {
+    id: 'dranken',
+    tab: 'Dranken',
     titel: 'Dranken',
     groepen: [
       {
-        naam: 'Bieren',
+        titel: 'Bieren',
         items: [
           { n: 'Pils (25cl)', p: '2.80' },
           { n: 'Trappist (33cl)', p: '4.50' },
@@ -146,7 +158,7 @@ export const KAART: Rubriek[] = [
         ],
       },
       {
-        naam: 'Frisdranken',
+        titel: 'Frisdranken',
         items: [
           { n: 'Coca-Cola / Fanta / Sprite', p: '2.80' },
           { n: 'Plat / Bruisend Water', p: '2.50' },
@@ -155,7 +167,7 @@ export const KAART: Rubriek[] = [
         ],
       },
       {
-        naam: 'Wijnen (per glas)',
+        titel: 'Wijnen (per glas)',
         items: [
           { n: 'Huiswijn Wit', p: '4.50' },
           { n: 'Huiswijn Rood', p: '4.50' },
@@ -164,7 +176,7 @@ export const KAART: Rubriek[] = [
         ],
       },
       {
-        naam: 'Cocktails',
+        titel: 'Cocktails',
         items: [
           { n: 'Mojito', p: '9.50', o: 'Rum, munt, limoen, bruiswater' },
           { n: 'Gin-Tonic', p: '9.00', o: 'Diverse gins beschikbaar' },
