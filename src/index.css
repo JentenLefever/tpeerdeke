@@ -531,18 +531,19 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 }
 
 /* Mobile hours table: keep times on one line */
-.uren__lijst li {
-  white-space: nowrap;
+.uren__list li {
+  flex-wrap: nowrap;
 }
 
-.uren__lijst li > span:last-child {
+.uren__list .u {
   white-space: nowrap;
 }
 
 /* Vandaag badge: smaller on mobile to prevent wrapping */
 @media (max-width: 480px) {
-  .uren__lijst li.on::before {
-    font-size: 0.65em;
+  .uren__list li.nu .d::after {
+    font-size: 0.55em;
     padding: 0.2em 0.5em;
+    margin-left: 0.5em;
   }
 }
